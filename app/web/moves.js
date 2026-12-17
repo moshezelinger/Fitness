@@ -11,11 +11,11 @@ const video=i=>'https://www.youtube.com/watch?v='+moves[i][3]
 let selected=today()
 function choose(d){
  if(!d||d>shift(today(),7)||d<'1900-01-01')return
- selected=d;start=sunday(d);
+ selected=d;start=sunday(d);render();
 }
 function showMoves(){renderPreferences();
  const index=pick(selected),[kind,title,hint]=moves[index],r=db().records[selected]
- $('when').max=today();$('when').value=selected
+ $('when').max=shift(today(),7);$('when').value=selected
  $('kind').textContent=(selected===today()?'היום':fmt(selected))+'  /  '+kind
  $('move').textContent=title;$('hint').textContent=eligible().length?hint:'כל התרגילים בתחומים שבחרת מושהים או סומנו לוויתור. שנה את ההעדפות כדי לקבל הצעה.';$('video').hidden=!eligible().length;const f=latestFeedback(index);$('placement').textContent=eligible().length?({warmup:'מומלץ לשלב בחימום',workout:'מומלץ לשלב באימון'}[f?.use]||'הצעה לתרגול')+(f?.difficulty===3?' · בחר ניסיון קצר וקל יותר':''):'';$('video').href=video(index)
  $('record').textContent=r?'עריכת הדיווח':'דיווח ליום הזה'
@@ -30,7 +30,7 @@ function showMoves(){renderPreferences();
 $('when').onchange=e=>choose(e.target.value)
 $('backToday').onclick=()=>choose(today())
 $('prev').onclick=()=>choose(shift(selected,-7))
-$('next').onclick=()=>choose([today(),shift(selected,7)].sort()[0])
+$('next').onclick=()=>choose([shift(today(),7),shift(selected,7)].sort()[0])
 $('add').onclick=()=>{choose(today());edit(today())}
 $('mode').onclick=()=>{demo=!demo;choose(today())}
 $('exportCSV').onclick=()=>{
