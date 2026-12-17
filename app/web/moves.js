@@ -5,20 +5,13 @@ const basePick=d=>((Date.parse(d)-Date.parse(anchor))/86400000%8+8)%8
 function latestFeedback(index){return Object.entries(db().feedback||{}).filter(([d,f])=>d<=today()&&f.exercise===index).sort(([a],[b])=>b.localeCompare(a))[0]?.[1]}
 function eligible(){const styles=db().profile?.styles||[];return moves.map((_,i)=>i).filter(i=>{const f=latestFeedback(i);return (!styles.length||styles.includes(i))&&!['pause','discard'].includes(f?.use)})}
 function pick(d){if(db().feedback?.[d])return db().feedback[d].exercise;const ids=eligible();return ids.length?ids[basePick(d)%ids.length]:basePick(d)}
-function feedbackText(d){const f=db().feedback?.[d];if(!f)return '';return [f.difficulty&&'קושי '+['','קל','מתאים','קשה'][f.difficulty],f.satisfaction&&'שביעות רצון '+['','נמוכה','בינונית','גבוהה'][f.satisfaction],{warmup:'לשלב בחימום',workout:'לשלב באימון',pause:'מושהה',discard:'לוותר'}[f.use]].filter(Boolean).join(' · ')}
+function feedbackText(d){const f=db().feedback?.[d];if(!f)return '';return [f.fatigue&&'עייפות לפני אימון '+['','נמוכה','בינונית','גבוהה'][f.fatigue],f.borg&&'בורג באירובי '+f.borg+' מתוך 20',f.notes&&'הערות: '+f.notes,f.difficulty&&'קושי '+['','קל','מתאים','קשה'][f.difficulty],f.satisfaction&&'שביעות רצון '+['','נמוכה','בינונית','גבוהה'][f.satisfaction],{warmup:'לשלב בחימום',workout:'לשלב באימון',pause:'מושהה',discard:'לוותר'}[f.use]].filter(Boolean).join(' · ')}
 
 const video=i=>'https://www.youtube.com/watch?v='+moves[i][3]
-let selected=today(),remaining=120,clock
+let selected=today()
 function choose(d){
  if(!d||d>shift(today(),7)||d<'1900-01-01')return
  selected=d;start=sunday(d);
-}
-function resetClock(){clearInterval(clock);clock=null;remaining=(db().profile?.duration||2)*60;$('timer').textContent='התחלה · '+(db().profile?.duration||2)+' דקות'}
-function tick(){ $('timer').textContent=(clock?'השהיה ':'המשך ')+Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0') }
-$('timer').onclick=()=>{
- if(clock){clearInterval(clock);clock=null;tick();return}
- const end=Date.now()+remaining*1000
- clock=setInterval(()=>{remaining=Math.max(0,Math.ceil((end-Date.now())/1000));tick();if(!remaining){resetClock();$('timer').textContent='סיימת! עוד סיבוב?'}},250);tick()
 }
 function showMoves(){renderPreferences();
  const index=pick(selected),[kind,title,hint]=moves[index],r=db().records[selected]
