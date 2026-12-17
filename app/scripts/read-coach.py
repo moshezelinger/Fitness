@@ -12,8 +12,12 @@ if sys.stdin.isatty():
 config=json.loads(sys.stdin.readline())
 origin='https://moshe-training-demo-dec17.moshezelinger.chatgpt.site'
 request=urllib.request.Request(origin+'/api/coach',headers={'OAI-Sites-Authorization':'Bearer '+config['token'],'Accept':'application/json'})
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        return None
+opener=urllib.request.build_opener(NoRedirect())
 try:
-    with urllib.request.urlopen(request,timeout=30) as response:
+    with opener.open(request,timeout=30) as response:
         result=json.load(response)
     print(json.dumps(result,ensure_ascii=False))
 except Exception as error:
