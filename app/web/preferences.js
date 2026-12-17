@@ -1,7 +1,7 @@
 let preferred=new Set()
 function renderPreferences(){
  const p=db().profile||{};preferred=new Set(p.styles||[])
- $('styles').replaceChildren(...moves.map((m,i)=>{const b=document.createElement('button');b.textContent=m[0];b.setAttribute('aria-pressed',preferred.has(i));b.onclick=()=>{preferred.has(i)?preferred.delete(i):preferred.add(i);b.setAttribute('aria-pressed',preferred.has(i))};return b}))
+ $('styles').replaceChildren(...moves.map((m,i)=>{const b=document.createElement('button');b.textContent=m[0]+' · '+m[1];b.setAttribute('aria-pressed',preferred.has(i));b.onclick=()=>{preferred.has(i)?preferred.delete(i):preferred.add(i);b.setAttribute('aria-pressed',preferred.has(i))};return b}))
  $('duration').value=p.duration||2;$('tone').value=p.tone||'brief'
  $('preferenceNote').textContent=eligible().length+' תרגילים זמינים · ללא בחירת תחומים, כולם נכללים. תרגיל שהושהה או שסומן לוויתור מוחרג עד שינוי המשוב.'
 }
