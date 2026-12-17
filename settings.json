@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "timezone": "Asia/Jerusalem",
+  "language": "he",
+  "reminder_times": [
+    "12:00",
+    "19:00"
+  ],
+  "stop_reminders_after_same_day_report": true,
+  "one_challenge_per_day": true,
+  "short_duration_minutes": [
+    2,
+    5
+  ],
+  "full_duration_minutes": [
+    10,
+    20
+  ],
+  "allow_retrospective_reports": true,
+  "existing_automation_id": "Automation_b36e13895c5881919d3069bf4940c44c",
+  "automation_connection_status": "not_verified",
+  "required_repository_visibility_for_personal_data": "private",
+  "personal_history_enabled": false
+}
