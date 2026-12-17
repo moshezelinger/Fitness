@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "challenges": [],
+  "required_fields": [
+    "id",
+    "name",
+    "domain",
+    "instructions",
+    "media_url",
+    "media_verified_at",
+    "short_version",
+    "full_version"
+  ],
+  "version_fields": [
+    "duration_minutes",
+    "sets",
+    "repetitions_or_work_seconds",
+    "rest_seconds"
+  ],
+  "note": "יש למלא מאגר רק לאחר אימות הדגמות ועומסים. אין כאן אתגר שנשלח או בוצע."
+}
