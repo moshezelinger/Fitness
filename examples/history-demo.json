@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "timezone": "Asia/Jerusalem",
+  "demo_only": true,
+  "daily_proposals": [
+    {"id":"p1","date":"2026-12-13","name":"עבודת רגליים","muscle_groups":["legs"],"practice_types":["coordination"]},
+    {"id":"p2","date":"2026-12-14","name":"חתירה במשקולות","muscle_groups":["back","arms"],"practice_types":["strength"]},
+    {"id":"p3","date":"2026-12-15","name":"ג׳אגלינג","muscle_groups":[],"practice_types":["coordination","skill"]},
+    {"id":"p4","date":"2026-12-16","name":"צעדי ברייקדאנס","muscle_groups":["legs","core"],"practice_types":["skill"]},
+    {"id":"p5","date":"2026-12-17","name":"שכיבות סמיכה","muscle_groups":["chest","shoulders","arms"],"practice_types":["strength"]},
+    {"id":"p6","date":"2026-12-18","name":"שיווי משקל","muscle_groups":["legs","core"],"practice_types":["balance"]},
+    {"id":"p7","date":"2026-12-19","name":"קואורדינציה","muscle_groups":["legs"],"practice_types":["coordination"]}
+  ],
+  "reports": [
+    {"id":"r1","activity_date":"2026-12-13","received_at":"2026-12-13T18:00:00+02:00","proposal_id":"p1","status":"completed","name":"עבודת רגליים","muscle_groups":["legs"],"practice_types":["coordination"]},
+    {"id":"r2","activity_date":"2026-12-14","received_at":"2026-12-15T12:00:00+02:00","proposal_id":"p2","status":"completed","name":"חתירה במשקולות","muscle_groups":["back","arms"],"practice_types":["strength"]},
+    {"id":"r3","activity_date":"2026-12-15","received_at":"2026-12-15T12:00:00+02:00","status":"rest"},
+    {"id":"r4","activity_date":"2026-12-16","received_at":"2026-12-16T19:00:00+02:00","proposal_id":"p4","status":"skipped"},
+    {"id":"r5","activity_date":"2026-12-17","received_at":"2026-12-17T18:00:00+02:00","proposal_id":"p4","status":"completed","name":"צעדי ברייקדאנס","muscle_groups":["legs","core"],"practice_types":["skill"]},
+    {"id":"r6","activity_date":"2026-12-17","received_at":"2026-12-17T18:00:00+02:00","proposal_id":"p5","status":"partial","name":"שכיבות סמיכה","muscle_groups":["chest","shoulders","arms"],"practice_types":["strength"]},
+    {"id":"r7","activity_date":"2026-12-18","received_at":"2026-12-18T18:00:00+02:00","proposal_id":"p6","status":"skipped"},
+    {"id":"r8","activity_date":"2026-12-18","received_at":"2026-12-18T18:00:00+02:00","proposal_id":"p7","status":"completed","name":"קואורדינציה","muscle_groups":["legs"],"practice_types":["coordination"]},
+    {"id":"r9","activity_date":"2026-12-19","received_at":"2026-12-19T12:00:00+02:00","status":"rest"}
+  ],
+  "reminder_deliveries": []
+}

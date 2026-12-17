@@ -1,0 +1,42 @@
+name: Refresh static dashboard
+on:
+  push:
+    branches: [main]
+    paths:
+      - history.json
+      - scripts/build_dashboard.py
+      - tests/**
+      - .github/workflows/dashboard.yml
+  schedule:
+    - cron: '15 22 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: fitness-dashboard
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check report calculations
+        run: python -m unittest discover -s tests
+      - name: Build current week and month
+        run: python scripts/build_dashboard.py
+      - name: Save updated snapshots
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add dashboard
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh weekly and monthly snapshots'
+            git push
+          fi
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fitness-dashboard
+          path: dashboard/
