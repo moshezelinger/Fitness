@@ -1,0 +1,73 @@
+{
+  "dates": [
+    "2026-12-18",
+    "2026-12-19"
+  ],
+  "status": "prepared_awaiting_start_times",
+  "dose": "הצעה התחלתית: החזקה אחת של 5–10 שניות בגרסה נשלטת, נשימה רציפה ומאמץ קל עד בינוני. עצור לפני אובדן שליטה או כאב; אפשר לדלג. אין דרישה להוסיף סטים או להשלים תרגול שהוחמץ.",
+  "today": [
+    {
+      "title": "פלאנק קדמי",
+      "hint": "אפשר ברכיים על הרצפה. אמות מתחת לכתפיים, שמור קו גוף נוח.",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/"
+    },
+    {
+      "title": "פלאנק צד על ברכיים · צד שמאל",
+      "hint": "ברכיים כפופות, אמה מתחת לכתף, הרם אגן לטווח נוח.",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/100/side-plank-modified/"
+    },
+    {
+      "title": "פלאנק צד על ברכיים · צד ימין",
+      "hint": "אותה גרסה נשלטת בצד השני.",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/100/side-plank-modified/"
+    },
+    {
+      "title": "ישיבת קיר רדודה",
+      "hint": "גב לקיר, ברכיים כפופות מעט בלבד. אין צורך להגיע לזווית של 90 מעלות.",
+      "url": "https://www.whittington.nhs.uk/default.asp?c=47050"
+    }
+  ],
+  "tomorrow": [
+    {
+      "title": "הולו בברכיים כפופות",
+      "url": "https://www.youtube.com/watch?v=HAfUt2Cco74"
+    },
+    {
+      "title": "פלאנק קדמי",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/32/front-plank/"
+    },
+    {
+      "title": "שיווי משקל · רגל שמאל",
+      "url": "https://www.nhs.uk/live-well/exercise/balance-exercises/"
+    },
+    {
+      "title": "שיווי משקל · רגל ימין",
+      "url": "https://www.nhs.uk/live-well/exercise/balance-exercises/"
+    },
+    {
+      "title": "פלאנק צד על ברכיים · צד שמאל",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/100/side-plank-modified/"
+    },
+    {
+      "title": "פלאנק צד על ברכיים · צד ימין",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/100/side-plank-modified/"
+    },
+    {
+      "title": "בירד־דוג · יד ימין ורגל שמאל",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/14/bird-dog/"
+    },
+    {
+      "title": "בירד־דוג · יד שמאל ורגל ימין",
+      "url": "https://www.acefitness.org/resources/everyone/exercise-library/14/bird-dog/"
+    },
+    {
+      "title": "החזקת L-sit בגרסה נתמכת",
+      "url": "https://www.youtube.com/shorts/r25QIbwZZ1w"
+    },
+    {
+      "title": "ישיבת קיר רדודה",
+      "url": "https://www.whittington.nhs.uk/default.asp?c=47050"
+    }
+  ],
+  "notes": "Today means four additional opportunities after the reported L-sit. Tomorrow comprises ten practice slots, with left/right explicitly counted separately. These are scheduled proposals only, not completion reports. Per-day journal currently supports one daily skill flag, so additional static exercises require free notes or future multi-entry support; do not overwrite the L-sit entry. Images/demonstrations are available on the linked primary-source exercise pages. Start times not chosen; no hourly reminders yet."
+}
