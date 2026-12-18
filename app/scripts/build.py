@@ -5,6 +5,7 @@ assets={('/' if p.name=='index.html' else '/'+p.name):{'type':'text/html; charse
 code=(root/'worker/coach.js').read_text()+'\n'+(root/'worker/api.js').read_text()+'\nconst assets='+json.dumps(assets,ensure_ascii=False)+""";
 export default {async fetch(req,env){try{
 const p=new URL(req.url).pathname;
+if(p==='/api/coach/report-skill')return await recordSkillReport(req,env);
 if(p==='/api/coach')return await coachSnapshot(req,env);
 if(p==='/api/journal')return await api(req,env);
 const a=assets[p];return a?new Response(a.body,{headers:{'Content-Type':a.type,'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff'}}):new Response('Not found',{status:404})
